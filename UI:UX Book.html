@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b1a">
+    <title>FS | Design Engineering</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        :root {
+            --bg: #050b1a;
+            --primary: #9ccaff;
+            --surface: #0d1428;
+            --muted: #8d9cc5;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        /* THE STAGE: Perspective must be high for the 'telephoto' snippet look */
+        .viewport {
+            perspective: 2500px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* THE ANCHOR: The main tilted book wrapper */
+        .book-wrapper {
+            position: relative;
+            width: 320px;
+            height: 520px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s var(--ease);
+            /* Closed state lean */
+            transform: rotateX(12deg) rotateY(-6deg) rotateZ(-6deg);
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            background: var(--surface);
+            border: 1px solid rgba(156, 202, 255, 0.15);
+            border-radius: 16px;
+            /* Spine pivot point is the lower center */
+            transform-origin: 50% 100%; 
+            backface-visibility: hidden;
+            transition: transform 1s var(--ease), opacity 1s var(--ease), border-color 0.5s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            pointer-events: none;
+        }
+
+        /* Front Cover Styling */
+        .page.cover {
+            z-index: 100;
+            background: #111a34;
+            border: 1.5px solid var(--primary);
+            opacity: 1 !important;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-box {
+            width: 90px;
+            height: 90px;
+            border: 1px dashed rgba(156, 202, 255, 0.3);
+            margin: 45px auto 35px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(var(--primary) 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+
+        .logo-inner {
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .title { font-size: 34px; font-weight: 800; letter-spacing: -2px; text-align: center; color: white; }
+        .tag { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; text-align: center; margin-top: 10px; font-weight: 600; }
+
+        /* HUD Navigation */
+        .hud {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            background: rgba(13, 20, 40, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 4px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .hud-btn {
+            padding: 8px 24px;
+            font-size: 11px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .hud-btn.active { background: #9dcbff; color: #050b1a; }
+    </style>
+</head>
+<body>
+
+    <div class="hud">
+        <div id="h-btn" class="hud-btn" onclick="setMode('hover')">Hover</div>
+        <div id="c-btn" class="hud-btn active" onclick="setMode('cursor')">Cursor</div>
+    </div>
+
+    <main class="viewport" id="viewport">
+        <div class="book-wrapper" id="book">
+            </div>
+    </main>
+
+    <script>
+        const book = document.getElementById('book');
+        const viewport = document.getElementById('viewport');
+        const pageCount = 22;
+        let mode = 'cursor';
+
+        function init() {
+            book.innerHTML = '';
+            // Cover
+            const cover = document.createElement('div');
+            cover.className = 'page cover';
+            cover.innerHTML = `
+                <div class="logo-box"><div class="logo-inner"></div></div>
+                <div class="title">fs.</div>
+                <div class="tag">Design Engineer</div>
+            `;
+            book.appendChild(cover);
+
+            // Dynamic Pages
+            for (let i = 1; i < pageCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'page';
+                p.style.transform = `translateZ(${-i * 1.5}px)`;
+                p.style.zIndex = pageCount - i;
+                book.appendChild(p);
+            }
+        }
+
+        function updateBook(intensity, mouseX = 0.5, mouseY = 0.5) {
+            if (mode === 'cursor') {
+                const rY = (mouseX - 0.5) * 40;
+                const rX = 12 + (mouseY - 0.5) * -20;
+                book.style.transform = `rotateX(${rX}deg) rotateY(${rY}deg) rotateZ(-6deg)`;
+            }
+
+            const pages = document.querySelectorAll('.page:not(.page-cover)');
+            pages.forEach((p, i) => {
+                const idx = i + 1;
+                const progress = idx / pageCount;
+                
+                // THE FAN FORMULA: Smooth semicircular arc
+                const spread = 45; 
+                const angleZ = intensity * ( (progress * (spread * 2)) - spread );
+                const zDepth = -idx * (1.5 + intensity * 2);
+
+                p.style.transform = `translateZ(${zDepth}px) rotateZ(${angleZ}deg)`;
+                
+                // Fade and border logic
+                p.style.opacity = intensity > 0.1 ? (0.2 + (1 - progress) * 0.4) : 0.4;
+                p.style.borderColor = intensity > 0.1 ? `rgba(156, 202, 255, ${0.1 + (1 - progress) * 0.3})` : 'rgba(156, 202, 255, 0.15)';
+            });
+
+            // Cover fans as part of the flood
+            const cover = document.querySelector('.page.cover');
+            const coverZ = intensity * -45;
+            cover.style.transform = `translateZ(0px) rotateZ(${coverZ}deg)`;
+        }
+
+        viewport.addEventListener('mousemove', (e) => {
+            if (mode !== 'cursor') return;
+            const rect = viewport.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            
+            const dist = Math.sqrt(Math.pow(x - 0.5, 2) + Math.pow(y - 0.5, 2));
+            const openFactor = Math.max(0, 1 - (dist * 2.8));
+            updateBook(openFactor, x, y);
+        });
+
+        viewport.addEventListener('mouseenter', () => { if (mode === 'hover') updateBook(1); });
+        viewport.addEventListener('mouseleave', () => { updateBook(0, 0.5, 0.5); });
+
+        function setMode(m) {
+            mode = m;
+            document.querySelectorAll('.hud-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(m === 'hover' ? 'h-btn' : 'c-btn').classList.add('active');
+            updateBook(0, 0.5, 0.5);
+        }
+
+        init();
+    </script>
+</body>
+</html>

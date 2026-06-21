@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@100;200;300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Ballmain';
+    src: url('/Ballmain.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+  /* High-End Luxury Palette */
+  --accent-hsl: 0 0% 100%;
+  --background-primary-hsl: 0 0% 0%;
+  --background-secondary-hsl: 0 0% 2%;
+  --background-tertiary-hsl: 0 0% 5%;
+  --text-primary-hsl: 0 0% 100%;
+  --text-secondary-hsl: 0 0% 45%;
+  
+  --glass-bg: 0 0% 5% / 0.7;
+  --glass-border: 0 0% 100% / 0.08;
+  --panel-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+
+  /* Font Families */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Ballmain", "Outfit", "Space Grotesk", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+
+  /* Fluid Spacing & Typography */
+  --fluid-24-128: clamp(1.5rem, 10vw, 8rem);
+  --fluid-40-200: clamp(2.5rem, 15vw, 12.5rem);
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  body {
+    background-color: hsl(var(--background-primary-hsl));
+    color: hsl(var(--text-primary-hsl));
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    cursor: none;
+  }
+}
+
+.typography-hero {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
+}
+
+.typography-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.typography-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+}
+
+.typography-caption {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6em;
+    font-size: clamp(0.5rem, 0.8vw, 0.7rem);
+    color: hsl(var(--text-secondary-hsl));
+}
+
+.neuro-container {
+    @apply w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20;
+}
+
+/* --- Premium Noise Texture Overlay --- */
+.noise-overlay {
+    position: fixed;
+    inset: -200%;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    animation: noise 0.2s infinite;
+}
+
+@keyframes noise {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -5%); }
+    20% { transform: translate(-10%, 5%); }
+    30% { transform: translate(5%, -10%); }
+    40% { transform: translate(-5%, 15%); }
+    50% { transform: translate(-10%, 5%); }
+    60% { transform: translate(15%, 0); }
+    70% { transform: translate(0, 10%); }
+    80% { transform: translate(-15%, 0); }
+    90% { transform: translate(10%, 5%); }
+    100% { transform: translate(5%, 0); }
+}
+
+/* --- High-Fidelity Neural Surface --- */
+.neural-grid {
+    background-image: 
+        radial-gradient(circle at 1px 1px, hsla(var(--accent-hsl) / 0.05) 1px, transparent 0);
+    background-size: 60px 60px;
+    position: relative;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.015);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+.btn-neuro {
+    @apply relative overflow-hidden px-12 py-5 rounded-full font-display font-bold transition-all duration-700 hover:scale-105 active:scale-95 uppercase tracking-[0.4em] text-[10px];
+    background: white;
+    color: black;
+}
+
+.btn-neuro::after {
+    content: '';
+    @apply absolute inset-0 bg-white/20 blur-xl opacity-0 transition-opacity duration-700;
+}
+
+.btn-neuro:hover::after {
+    @apply opacity-100;
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 20px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    100% { clip: rect(70px, 9999px, 71px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(89px, 9999px, 98px, 0); }
+    100% { clip: rect(12px, 9999px, 100px, 0); }
+}
+
+.holographic-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, hsla(var(--accent-hsl) / 0.05) 50%, transparent);
+    animation: hologram-pulse 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes hologram-pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.1) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.15;
+}
+
+.holographic-projection {
+    background: repeating-linear-gradient(
+        0deg,
+        hsla(var(--accent-hsl) / 0.05) 0px,
+        hsla(var(--accent-hsl) / 0.05) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    mask-image: radial-gradient(circle at center, black, transparent);
+    animation: hologram-pulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
