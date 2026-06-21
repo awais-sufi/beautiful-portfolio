@@ -1,7 +1,7 @@
 import { Project, Publication, Insight, SiteConfig, ExperienceItem, Testimonial } from '../types';
 import { mockProjects, mockInsights } from '../data/mockData';
 
-const DB_KEY = 'awais_ali_portfolio_db_v1';
+const DB_KEY = 'awais_ali_portfolio_db_v2';
 
 interface DatabaseSchema {
     projects: Project[];
@@ -16,17 +16,17 @@ interface DatabaseSchema {
 const defaultConfig: SiteConfig = {
     siteName: 'AWAIS',
     heroTitle: 'AWAIS ALI',
-    heroSubtitle: 'SOFTWARE ENGINEERING',
-    heroBio: 'Software engineering student and builder from Faisalabad/Lahore, focused on turning practical ideas into clean, useful digital products.',
-    aboutBio: 'I am Awais Ali, a software engineering learner and developer building projects across modern web interfaces, full-stack systems, and practical problem solving.',
+    heroSubtitle: 'ASSOCIATE SOFTWARE ENGINEER',
+    heroBio: 'Associate Software Engineer from Faisalabad with hands-on experience in MERN stack, Next.js, NestJS, Supabase, PostgreSQL, and RESTful API development.',
+    aboutBio: 'I build responsive web applications, admin dashboards, authentication systems, CRUD workflows, and live client projects with a practical full-stack engineering mindset.',
     features: [
-        { id: 'f1', title: 'Software Engineering', description: 'Building reliable applications with clean structure, readable code, and practical user-focused workflows.' },
-        { id: 'f2', title: 'Full-Stack Development', description: 'Working across frontend interfaces, backend logic, data flow, and deployment-ready project architecture.' },
-        { id: 'f3', title: 'Continuous Learning', description: 'Growing through hands-on projects, technical problem solving, and disciplined improvement as an engineer.' }
+        { id: 'f1', title: 'MERN & Next.js', description: 'Building responsive full-stack applications with React, Next.js, Node.js, Express, NestJS, and modern UI workflows.' },
+        { id: 'f2', title: 'APIs & Databases', description: 'Implementing RESTful APIs, CRUD operations, authentication flows, Supabase, MongoDB, PostgreSQL, and SQLite integrations.' },
+        { id: 'f3', title: 'Production Delivery', description: 'Contributing to live client projects with Git/GitHub/GitLab, Jira, Agile workflows, bug fixing, and performance improvements.' }
     ],
     socialLinks: {
         github: 'https://github.com/awais-sufi',
-        linkedin: '',
+        linkedin: 'https://linkedin.com/in/awaisali-exe1',
         twitter: '',
         facebook: '',
         instagram: ''
@@ -34,9 +34,10 @@ const defaultConfig: SiteConfig = {
 };
 
 const initialExperiences: ExperienceItem[] = [
-    { id: 'e3', type: 'education', title: 'Software Engineering', organization: 'Academic Program', date: 'Present', description: 'Studying software engineering fundamentals while building practical projects and strengthening development workflows.' },
-    { id: 'e2', type: 'research', title: 'Independent Project Practice', organization: 'Self Directed', date: 'Present', description: 'Exploring frontend, full-stack development, problem solving, and portfolio-grade product design through hands-on work.' },
-    { id: 'e1', type: 'education', title: 'Technical Foundation', organization: 'Faisalabad / Lahore', date: 'Ongoing', description: 'Developing core engineering skills with a focus on consistency, clean implementation, and real-world usefulness.' }
+    { id: 'e4', type: 'research', title: 'Associate Software Engineer', organization: 'Exeonic', date: 'Jan 2025 - Apr 2026', description: 'Developed full-stack web applications using MERN stack, Next.js, and NestJS. Built dashboards, onboarding systems, authentication flows, REST APIs, CRUD operations, and client-server integrations for live client and internal projects.' },
+    { id: 'e3', type: 'education', title: 'BS in Software Engineering', organization: 'Riphah International University', date: 'Oct 2020 - Nov 2024', description: 'Graduated with GPA 3.01/4.0. Coursework included Programming Fundamentals, OOP, Data Structures and Algorithms, Database Systems, Operating Systems, Web Engineering, and Software Design & Architecture.' },
+    { id: 'e2', type: 'research', title: 'React Native Practice', organization: 'Mobile Development', date: '2025 - 2026', description: 'Gained hands-on experience in React Native screens, navigation, secure storage concepts, and API integration for mobile app workflows.' },
+    { id: 'e1', type: 'research', title: 'Full-Stack Project Portfolio', organization: 'GitHub / Personal Projects', date: 'Ongoing', description: 'Built and deployed projects across authentication, task management, e-commerce, LMS, APIs, dashboards, portfolio websites, and responsive frontend applications.' }
 ];
 
 const initialTestimonials: Testimonial[] = [
@@ -45,13 +46,22 @@ const initialTestimonials: Testimonial[] = [
 
 const initialPublications: Publication[] = [
     {
-        id: 'pub-book-gamma',
-        title: 'Awais Ali Portfolio Notes',
+        id: 'pub-cv',
+        title: 'Awais Ali CV',
         authors: ['Awais Ali'],
-        journal: 'Personal Portfolio',
+        journal: 'Professional Resume',
         year: 2026,
-        pdfUrl: '#',
-        summary: 'A placeholder publication entry. Replace this with a real article, book, PDF, or project write-up from the admin panel.'
+        pdfUrl: '/awais-ali-cv.pdf',
+        summary: 'Professional CV covering full-stack development experience, education, live projects, technical stack, and soft skills.'
+    },
+    {
+        id: 'pub-live-projects',
+        title: 'Live Client Project Notes',
+        authors: ['Awais Ali'],
+        journal: 'Portfolio Case Studies',
+        year: 2026,
+        pdfUrl: '#projects',
+        summary: 'Project notes for ZAZPK and Asim Textile, covering responsive UI, business website structure, production readiness, and full-stack tooling.'
     }
 ];
 

@@ -58,7 +58,7 @@ const ResumeViewer: React.FC<ResumeViewerProps> = ({ isOpen, onClose }) => {
                          </span>
                     </div>
                     <a 
-                        href="/resume.html" 
+                        href="/awais-ali-cv.pdf" 
                         target="_blank"
                         onClick={playClick}
                         className="btn-neuro flex items-center gap-3"
@@ -71,7 +71,7 @@ const ResumeViewer: React.FC<ResumeViewerProps> = ({ isOpen, onClose }) => {
                 {/* Content Hub */}
                 <div className="w-full h-full pt-24 rounded-b-[3rem] overflow-hidden bg-background-tertiary/40 relative">
                     <iframe 
-                        src="/resume.html" 
+                        src="/awais-ali-cv.pdf" 
                         className="w-full h-full relative z-10 mix-blend-screen opacity-90 filter hue-rotate-[10deg] brightness-110" 
                         title="Resume Projection"
                     />

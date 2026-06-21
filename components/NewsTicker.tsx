@@ -3,12 +3,12 @@ import React from 'react';
 import { NewspaperIcon } from './icons';
 
 const newsItems = [
-    "Gemini 1.5 Pro shows breakthrough reasoning capabilities in coding benchmarks.",
-    "New Transformer architecture reduces inference cost by 40% using sparse attention.",
-    "OpenAI releases improved safety guidelines for autonomous agents.",
-    "Federated Learning adoption grows in healthcare for privacy-preserving AI.",
-    "Generative Video models reach photorealistic consistency.",
-    "Ethical AI Framework adopted by major tech consortium."
+    "Associate Software Engineer with MERN, Next.js, NestJS, Supabase, PostgreSQL, and REST API experience.",
+    "Built live client projects including ZAZPK and Asim Textile with responsive production-ready interfaces.",
+    "GitHub portfolio includes authentication systems, task management apps, dashboards, APIs, and deployed frontend projects.",
+    "Experienced with Git, GitHub/GitLab, Jira, Agile workflows, bug fixing, feature development, and performance improvements.",
+    "Hands-on React Native practice for mobile screens, navigation, secure storage concepts, and API integration.",
+    "Focused on practical full-stack engineering, clean UI, debugging, team collaboration, and task ownership."
 ];
 
 const NewsTicker: React.FC = () => {
